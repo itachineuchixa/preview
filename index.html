@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ульянов Андрей — Резюме</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0b0d12;
+    --bg-2: #11141b;
+    --surface: #151922;
+    --border: #1f2430;
+    --text: #e6e9ef;
+    --muted: #8a93a6;
+    --accent: #7c9cff;
+    --accent-2: #64ffda;
+    --radius: 14px;
+    --maxw: 920px;
+    --ease: cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* Фоновое свечение */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background:
+      radial-gradient(600px circle at 10% 0%, rgba(124,156,255,.08), transparent 40%),
+      radial-gradient(500px circle at 90% 100%, rgba(100,255,218,.05), transparent 40%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:80px 28px 120px;
+    position:relative;
+    z-index:1;
+  }
+
+  /* HERO */
+  .hero{
+    display:flex;
+    gap:36px;
+    align-items:center;
+    padding-bottom:56px;
+    border-bottom:1px solid var(--border);
+    margin-bottom:56px;
+  }
+  .avatar{
+    width:120px;height:120px;
+    border-radius:50%;
+    flex-shrink:0;
+    background:linear-gradient(135deg,#1a2030,#0f1320);
+    border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:34px;font-weight:500;
+    color:var(--accent);
+    letter-spacing:1px;
+    position:relative;
+    box-shadow:0 0 0 0 rgba(124,156,255,.4);
+    animation:pulse 3.5s var(--ease) infinite;
+  }
+  .avatar::after{
+    content:"";
+    position:absolute;inset:-4px;
+    border-radius:50%;
+    border:1px dashed rgba(124,156,255,.25);
+    animation:spin 20s linear infinite;
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(124,156,255,.35)}
+    50%{box-shadow:0 0 0 14px rgba(124,156,255,0)}
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .hero-text h1{
+    font-size:clamp(28px,4vw,40px);
+    font-weight:600;
+    letter-spacing:-.02em;
+    line-height:1.15;
+    margin-bottom:8px;
+  }
+  .hero-text .role{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--accent);
+    font-size:15px;
+    margin-bottom:18px;
+    display:inline-block;
+  }
+  .hero-text .role::before{content:"> ";opacity:.6}
+  .contacts{
+    display:flex;flex-wrap:wrap;gap:10px;
+  }
+  .contacts a{
+    color:var(--muted);
+    text-decoration:none;
+    font-size:14px;
+    padding:7px 14px;
+    border:1px solid var(--border);
+    border-radius:999px;
+    background:var(--surface);
+    transition:all .25s var(--ease);
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .contacts a:hover{
+    color:var(--text);
+    border-color:var(--accent);
+    transform:translateY(-2px);
+  }
+
+  /* SECTIONS */
+  section{margin-bottom:56px}
+  .section-title{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.2em;
+    color:var(--muted);
+    margin-bottom:22px;
+    display:flex;align-items:center;gap:12px;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .section-title::before{
+    content:"";width:24px;height:1px;background:var(--accent);
+  }
+
+  .about p{
+    font-size:16px;
+    color:#c4cad6;
+    max-width:720px;
+  }
+
+  /* SKILLS */
+  .skills{
+    display:flex;flex-wrap:wrap;gap:10px;
+  }
+  .skill{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    padding:9px 16px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:var(--surface);
+    color:#c4cad6;
+    transition:all .3s var(--ease);
+    cursor:default;
+    position:relative;
+    overflow:hidden;
+  }
+  .skill::before{
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(90deg,transparent,rgba(124,156,255,.1),transparent);
+    transform:translateX(-100%);
+    transition:transform .6s var(--ease);
+  }
+  .skill:hover{
+    color:var(--accent);
+    border-color:var(--accent);
+    transform:translateY(-3px);
+  }
+  .skill:hover::before{transform:translateX(100%)}
+
+  /* TIMELINE */
+  .timeline{position:relative;padding-left:24px}
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:6px;top:8px;bottom:8px;
+    width:1px;
+    background:linear-gradient(to bottom,var(--accent),transparent);
+  }
+  .job{
+    position:relative;
+    padding:22px 26px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    margin-bottom:18px;
+    transition:all .35s var(--ease);
+  }
+  .job::before{
+    content:"";
+    position:absolute;
+    left:-22px;top:28px;
+    width:13px;height:13px;
+    border-radius:50%;
+    background:var(--bg);
+    border:2px solid var(--accent);
+    box-shadow:0 0 0 4px rgba(124,156,255,.08);
+  }
+  .job:hover{
+    border-color:rgba(124,156,255,.4);
+    transform:translateX(4px);
+  }
+  .job-head{
+    display:flex;justify-content:space-between;
+    flex-wrap:wrap;gap:6px;
+    margin-bottom:6px;
+  }
+  .job-title{font-weight:600;font-size:17px}
+  .job-period{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--muted);
+  }
+  .job-company{
+    font-size:14px;
+    color:var(--accent);
+    margin-bottom:12px;
+  }
+  .job ul{list-style:none}
+  .job li{
+    position:relative;
+    padding-left:18px;
+    margin-bottom:6px;
+    color:#b8bfcc;
+    font-size:14.5px;
+  }
+  .job li::before{
+    content:"▸";
+    position:absolute;left:0;
+    color:var(--accent);
+    opacity:.7;
+  }
+
+  /* EDUCATION */
+  .edu{
+    padding:22px 26px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+  }
+  .edu .job-title{margin-bottom:4px}
+  .edu .spec{color:#b8bfcc;font-size:14.5px;margin-top:8px}
+  .edu .spec span{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:13px}
+
+  /* PDF BUTTON */
+  .pdf-btn{
+    position:fixed;
+    bottom:28px;right:28px;
+    padding:12px 22px;
+    background:var(--accent);
+    color:#0b0d12;
+    border:none;
+    border-radius:999px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;
+    box-shadow:0 10px 30px rgba(124,156,255,.25);
+    transition:all .3s var(--ease);
+    z-index:10;
+  }
+  .pdf-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 14px 36px rgba(124,156,255,.4);
+  }
+  .pdf-btn svg{width:16px;height:16px}
+
+  /* REVEAL ANIMATION */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .8s var(--ease),transform .8s var(--ease);
+  }
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  /* PRINT / PDF */
+  @media print{
+    body{background:#fff;color:#111}
+    body::before{display:none}
+    .pdf-btn{display:none}
+    .wrap{padding:20px;max-width:100%}
+    .hero{border-color:#ddd}
+    .avatar{background:#f0f0f0;color:#333;border-color:#ccc;animation:none}
+    .avatar::after{display:none}
+    .contacts a{background:#f5f5f5;color:#333;border-color:#ddd}
+    .section-title{color:#666}
+    .section-title::before{background:#333}
+    .about p,.job li,.edu .spec{color:#333}
+    .skill,.job,.edu{background:#fafafa;border-color:#ddd;color:#222}
+    .skill:hover,.job:hover{transform:none}
+    .job-title,.edu .job-title{color:#111}
+    .job-company,.hero-text .role{color:#0066cc}
+    .reveal{opacity:1!important;transform:none!important}
+    .timeline::before{background:#ccc}
+    .job::before{background:#fff;border-color:#0066cc;box-shadow:none}
+  }
+
+  @media (max-width:600px){
+    .wrap{padding:50px 20px 100px}
+    .hero{flex-direction:column;text-align:center;gap:20px}
+    .contacts{justify-content:center}
+    .job-head{flex-direction:column}
+    .pdf-btn{bottom:16px;right:16px;padding:11px 18px;font-size:13px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero reveal">
+    <div class="avatar">УА</div>
+    <div class="hero-text">
+      <h1>Ульянов Андрей Дмитриевич</h1>
+      <span class="role">стажёр · специалист технической поддержки</span>
+      <div class="contacts">
+        <a href="mailto:kajaha020@gmail.com">✉ kajaha020@gmail.com</a>
+        <a href="https://t.me/santiagopiretti" target="_blank" rel="noopener">✈ Telegram</a>
+        <a href="https://github.com/itachineuchixa" target="_blank" rel="noopener">⌥ GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section class="about reveal">
+    <h2 class="section-title">О себе</h2>
+    <p>Обладая инженерной базой в бэкенд-разработке и автоматизации, я способен глубоко анализировать технические проблемы и быстро находить их первопричину. При этом мои главные качества для техподдержки — терпение, искреннее желание помогать и умение объяснять сложные детали простым, доступным языком. Я готов применить свой технический кругозор, чтобы оперативно и качественно решать задачи ваших пользователей.</p>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="reveal">
+    <h2 class="section-title">Навыки</h2>
+    <div class="skills">
+      <div class="skill">Python</div>
+      <div class="skill">SQL</div>
+      <div class="skill">REST API</div>
+      <div class="skill">JavaScript</div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="reveal">
+    <h2 class="section-title">Опыт работы</h2>
+    <div class="timeline">
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">Специалист технической поддержки</div>
+          <div class="job-period">Март 2025 — Сентябрь 2025</div>
+        </div>
+        <div class="job-company">Продукт ULTRA</div>
+        <ul>
+          <li>Принимал и классифицировал входящие обращения, обеспечивая оперативную и понятную помощь пользователям.</li>
+          <li>Проводил первичную диагностику и локализацию проблем на стороне клиента.</li>
+          <li>Систематизировал обратную связь: воспроизводил инциденты и формировал детализированные баг-репорты для команды разработки.</li>
+          <li>Сопровождал пользователей на всех этапах заявки вплоть до успешного закрытия проблемы.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <div class="job-title">Интерн-разработчик</div>
+          <div class="job-period">Май 2023 — Август 2023</div>
+        </div>
+        <div class="job-company">ООО «ЦА МАКСИМАЛИСТ»</div>
+        <ul>
+          <li>Взаимодействовал с клиентами для сбора и анализа технических требований, переводя потребности в чёткие задачи для разработки.</li>
+          <li>Консультировал клиентов по функционалу системы и оперативно помогал устранять возникающие сложности.</li>
+          <li>Участвовал в доработке бизнес-логики корпоративной платформы и настраивал генерацию кастомных отчётов.</li>
+          <li>Поддерживал работоспособность БД: проводил аудит структуры, выявлял и устранял системные ошибки.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="reveal">
+    <h2 class="section-title">Образование</h2>
+    <div class="edu">
+      <div class="job-title">Ликино-Дулевский политехнический колледж (филиал ГГТУ)</div>
+      <div class="job-period">2024</div>
+      <div class="spec">Специальность: <span>09.02.07 · Информационные системы и программирование</span></div>
+    </div>
+  </section>
+
+</div>
+
+<button class="pdf-btn" onclick="window.print()" title="Сохранить как PDF">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+    <polyline points="7 10 12 15 17 10"/>
+    <line x1="12" y1="15" x2="12" y2="3"/>
+  </svg>
+  Скачать PDF
+</button>
+
+<script>
+  // Плавное появление блоков при скролле
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
